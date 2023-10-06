@@ -58,7 +58,7 @@ imagePullSecrets:
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-server/helm/charts/morpheus).
 
 ### Values
-
+These are the default values, but they can be modified depending on the requirements.
 ```
 worker:
   type: daemonSet
@@ -99,7 +99,7 @@ imagePullSecrets:
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-client/helm/charts/morpheus-client).
 
 ### Values
-
+These are the default values, but they can be modified depending on the requirements.
 ```
 client:
   service:
@@ -126,7 +126,7 @@ imagePullSecrets:
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-collaborative/helm/charts/morpheus-collaborative).
 
 ### Values
-
+These are the default values, but they can be modified depending on the requirements.
 ```
 collaborative:
   service:
