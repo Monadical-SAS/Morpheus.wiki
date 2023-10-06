@@ -18,6 +18,16 @@ enableInTreeAutoscaling: true
 
 ## Head nodes
 
+* In the rayStartParams block is important to set correctly the number of CPUs and GPUs. Normally, you could configure all the resources available, but if you are using the Autoscaling feature the number of CPUs should be _available_ - 1. That is because the auto scaler sidecar reserves 1 CPU for it.
+
+```yaml
+rayStartParams:
+   port: '6379'
+   dashboard-host: '0.0.0.0'
+   num-cpus: "{{ .Values.worker.head.rayStartParams.numCpus }}"
+   num-gpus: "{{ .Values.worker.head.rayStartParams.numGpus }}"
+```
+
 * nodeSelector is an important setting if you need to deploy the cluster in a specific group of instances. In the default codebase, it will use "gpu-adv" tag.
 ```yaml
 nodeSelector:
