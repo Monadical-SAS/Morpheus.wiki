@@ -21,7 +21,8 @@ worker:
   headNodeSelector: "worker-head"
   nodeSelector: "gpu-adv"
   rayVersion: 2.7.0
-  # The head node configuration will depend on the type of machine. In this case, it was tested in a t3.xlarge ec2.
+  # The head node configuration will depend on the type of machine. In this case,
+  # it was tested in a t3.xlarge ec2.
   head:
     rayStartParams:
       numCpus: "3"
@@ -32,7 +33,8 @@ worker:
         memory: "13G"
 ```
 ```
-  # The worker nodes configuration will depend on the type of machine. In this case, it was tested in a g5.2xlarge ec2.
+  # The worker nodes configuration will depend on the type of machine.
+  # In this case, it was tested in a g5.2xlarge ec2.
   workerGroup:
     replicas: 2
     minReplicas: 6
