@@ -8,15 +8,22 @@ Below we are going to explain better the different helm charts to deploy Morpheu
 
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-worker/helm/charts/morpheus-worker-ray).
 
+You can deploy this component using this command:
+
+```bash
+helm upgrade --timeout 15m0s --install --atomic morpheus-worker-ray ./morpheus-worker/helm/charts/morpheus-worker-ray/ \
+            --set image.tag=latest
+```
+
 ### Values
 These are the default values, but they can be modified depending on the requirements.
-```
+```yaml
 image:
   repository: monadicalsas/morpheus-worker
   pullPolicy: Always
   tag: "latest"
 ```
-```
+```yaml
 worker:
   headNodeSelector: "worker-head"
   nodeSelector: "gpu-adv"
@@ -32,7 +39,7 @@ worker:
         cpu: "3"
         memory: "13G"
 ```
-```
+```yaml
   # The worker nodes configuration will depend on the type of machine.
   # In this case, it was tested in a g5.2xlarge ec2.
   workerGroup:
@@ -48,7 +55,7 @@ worker:
         # memory: "15G"
         gpu: 1
 ```
-```
+```yaml
 imagePullSecrets:
   - name: regcred
 ```
@@ -59,37 +66,37 @@ The helm chart for this component is located [here](https://github.com/Monadical
 
 ### Values
 These are the default values, but they can be modified depending on the requirements.
-```
+```yaml
 worker:
   type: daemonSet
   replicaCount: 0
   maxSkew: 1
 ```
-```
+```yaml
 image:
   repository: monadicalsas/morpheus-api
   pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
   tag: "latest"
 ```
-```
+```yaml
 service:
   type: ClusterIP
   port: 80
 ```
-```
+```yaml
 workerMonitorService:
   type: ClusterIP
   port: 80
 ```
-```
+```yaml
 container:
   port: 8001
 ```
-```
+```yaml
 domain: https://morpheus.monadical.io
 ```
-```
+```yaml
 imagePullSecrets:
   - name: regcred
 ```
@@ -100,7 +107,7 @@ The helm chart for this component is located [here](https://github.com/Monadical
 
 ### Values
 These are the default values, but they can be modified depending on the requirements.
-```
+```yaml
 client:
   service:
     type: ClusterIP
@@ -109,14 +116,14 @@ client:
     port: 3000
   replicas: 1
 ```
-```
+```yaml
 image:
   repository: monadicalsas/morpheus-client
   pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
   tag: "latest"
 ```
-```
+```yaml
 imagePullSecrets:
   - name: regcred
 ```
@@ -127,7 +134,7 @@ The helm chart for this component is located [here](https://github.com/Monadical
 
 ### Values
 These are the default values, but they can be modified depending on the requirements.
-```
+```yaml
 collaborative:
   service:
     type: ClusterIP
@@ -136,14 +143,14 @@ collaborative:
     port: 80
   replicas: 1
 ```
-```
+```yaml
 image:
   repository: monadicalsas/morpheus-collaborative
   pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
   tag: "latest"
 ```
-```
+```yaml
 imagePullSecrets:
   - name: regcred
 ```
