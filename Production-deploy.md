@@ -116,3 +116,30 @@ image:
 imagePullSecrets:
   - name: regcred
 ```
+
+## Morpheus collaborative
+
+The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-collaborative/helm/charts/morpheus-collaborative).
+
+### Values
+
+```
+collaborative:
+  service:
+    type: ClusterIP
+    port: 80
+  container:
+    port: 80
+  replicas: 1
+```
+```
+image:
+  repository: monadicalsas/morpheus-collaborative
+  pullPolicy: Always
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "latest"
+```
+```
+imagePullSecrets:
+  - name: regcred
+```
