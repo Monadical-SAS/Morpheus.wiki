@@ -2,6 +2,8 @@ To deploy a ray cluster in Kubernetes we have created a custom Helm chart [here]
 
 This Helm chart creates a Kubernetes resource [RayService](https://github.com/Monadical-SAS/Morpheus/blob/main/morpheus-worker/helm/charts/morpheus-worker-ray/templates/ray-service.yaml). It is the main ray configuration file in the project.
 
+The RayService documentation is available in the [Ray official docs](https://docs.ray.io/en/master/cluster/kubernetes/getting-started/rayservice-quick-start.html). 
+
 Below, we are going to explain the main parts of the configuration:
 
 ## General configuration
