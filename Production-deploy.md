@@ -64,6 +64,13 @@ imagePullSecrets:
 
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-server/helm/charts/morpheus).
 
+You can deploy this component using this command:
+
+```bash
+helm upgrade --timeout 15m0s --install --atomic morpheus ./morpheus-server/helm/charts/morpheus/ \
+            --set image.tag=latest --set domain=https://morpheus.monadical.io
+```
+
 ### Values
 These are the default values, but they can be modified depending on the requirements.
 ```yaml
@@ -104,6 +111,13 @@ imagePullSecrets:
 ## Morpheus client
 
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-client/helm/charts/morpheus-client).
+
+You can deploy this component using this command:
+
+```bash
+helm upgrade --timeout 15m0s --install --atomic morpheus-client ./morpheus-client/helm/charts/morpheus-client/ \
+            --set image.tag=latest
+```
 
 ### Values
 These are the default values, but they can be modified depending on the requirements.
