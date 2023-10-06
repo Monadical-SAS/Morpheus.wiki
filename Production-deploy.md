@@ -146,6 +146,13 @@ imagePullSecrets:
 
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-collaborative/helm/charts/morpheus-collaborative).
 
+You can deploy this component using this command:
+
+```bash
+helm upgrade --timeout 15m0s --install --atomic morpheus-collaborative ./morpheus-collaborative/helm/charts/morpheus-collaborative/ \
+            --set image.tag=latest --set domain=https://morpheus.monadical.io
+```
+
 ### Values
 These are the default values, but they can be modified depending on the requirements.
 ```yaml
