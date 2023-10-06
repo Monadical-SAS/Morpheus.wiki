@@ -18,3 +18,10 @@ enableInTreeAutoscaling: true
 nodeSelector:
    morpheus-type: "{{ .Values.worker.headNodeSelector }}"
 ```
+* In the workerGroupSpecs block you can define the number of replicas you want to have in your cluster. It doesn't mean you must have the number you are saying, but if the machine with the resources is available it will create a new replica there. It's possible to define the minimum number and the maximum one.
+```yaml
+workerGroupSpecs:
+  - replicas: {{ .Values.worker.workerGroup.replicas }}
+    minReplicas: {{ .Values.worker.workerGroup.minReplicas }}
+    maxReplicas: {{ .Values.worker.workerGroup.maxReplicas }}
+```
