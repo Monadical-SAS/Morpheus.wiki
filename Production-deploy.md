@@ -48,3 +48,44 @@ worker:
 imagePullSecrets:
   - name: regcred
 ```
+
+## Morpheus server
+
+The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-server/helm/charts/morpheus).
+
+### Values
+
+```
+worker:
+  type: daemonSet
+  replicaCount: 0
+  maxSkew: 1
+```
+```
+image:
+  repository: monadicalsas/morpheus-api
+  pullPolicy: Always
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "latest"
+```
+```
+service:
+  type: ClusterIP
+  port: 80
+```
+```
+workerMonitorService:
+  type: ClusterIP
+  port: 80
+```
+```
+container:
+  port: 8001
+```
+```
+domain: https://morpheus.monadical.io
+```
+```
+imagePullSecrets:
+  - name: regcred
+```
