@@ -89,3 +89,30 @@ domain: https://morpheus.monadical.io
 imagePullSecrets:
   - name: regcred
 ```
+
+## Morpheus client
+
+The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-client/helm/charts/morpheus-client).
+
+### Values
+
+```
+client:
+  service:
+    type: ClusterIP
+    port: 3000
+  container:
+    port: 3000
+  replicas: 1
+```
+```
+image:
+  repository: monadicalsas/morpheus-client
+  pullPolicy: Always
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "latest"
+```
+```
+imagePullSecrets:
+  - name: regcred
+```
