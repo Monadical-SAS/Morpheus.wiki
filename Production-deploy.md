@@ -74,12 +74,6 @@ helm upgrade --timeout 15m0s --install --atomic morpheus ./morpheus-server/helm/
 ### Values
 These are the default values, but they can be modified depending on the requirements.
 ```yaml
-worker:
-  type: daemonSet
-  replicaCount: 0
-  maxSkew: 1
-```
-```yaml
 image:
   repository: monadicalsas/morpheus-api
   pullPolicy: Always
