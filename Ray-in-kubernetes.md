@@ -4,8 +4,17 @@ This Helm chart creates a Kubernetes resource [RayService](https://github.com/Mo
 
 Below, we are going to explain the main parts of the configuration:
 
-These settings enable the cluster to check everything is working well before starting to run any task. It evaluates after 180 seconds, in another case it re-deploy the cluster head node.
+* These settings enable the cluster to check everything is working well before starting to run any task. It evaluates after 180 seconds, in another case it re-deploy the cluster head node.
 ```yaml
   serviceUnhealthySecondThreshold: 180
   deploymentUnhealthySecondThreshold: 180
+```
+* enableInTreeAutoscaling, enable the internal autoscaling in the cluster. It creates a sidecar pod in the head node, you will need to stay tuned about the available resources in the head node because it will use more CPU/RAM as well.
+```yaml
+enableInTreeAutoscaling: true
+```
+* nodeSelector is an important setting if you need to deploy the cluster in a specific group of instances. In the default codebase, it will use "gpu-adv" tag.
+```yaml
+nodeSelector:
+   morpheus-type: "{{ .Values.worker.headNodeSelector }}"
 ```
