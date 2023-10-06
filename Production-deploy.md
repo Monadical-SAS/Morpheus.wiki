@@ -7,3 +7,44 @@ Below we are going to explain better the different helm charts to deploy Morpheu
 ## Morpheus worker
 
 The helm chart for this component is located [here](https://github.com/Monadical-SAS/Morpheus/tree/main/morpheus-worker/helm/charts/morpheus-worker-ray).
+
+### Values
+
+```
+image:
+  repository: monadicalsas/morpheus-worker
+  pullPolicy: Always
+  tag: "worker-ray-latest"
+```
+```
+worker:
+  headNodeSelector: "worker-head"
+  nodeSelector: "gpu-adv"
+  rayVersion: 2.7.0
+  head:
+    rayStartParams:
+      numCpus: "3"
+      numGpus: "0"
+    resources:
+      limits:
+        cpu: "3"
+        memory: "13G"
+```
+```
+  workerGroup:
+    replicas: 2
+    minReplicas: 6
+    maxReplicas: 14
+    rayStartParams:
+      numCpus: "3"
+      numGpus: "1"
+    resources:
+      limits:
+        cpu: "7"
+        # memory: "15G"
+        gpu: 1
+```
+```
+imagePullSecrets:
+  - name: regcred
+```
