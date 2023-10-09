@@ -4,6 +4,8 @@
 
 The production Morpheus infrastructure is designed to run in a Kubernetes cluster, really Kubernetes is the current standard to deploy applications on the Internet. One of the main reasons for that is the portability, ultimately you can choose to run your cluster in on-premise infrastructure or in different cloud providers like AWS, Azure, and Google Cloud.
 
+Currently, the infrastructure has been developed using [Terraform](https://www.terraform.io/), and the module to deploy it in AWS is available [here](https://github.com/Monadical-SAS/Morpheus/blob/main/infra/modules/morpheus-web-k8s-eks-aws/eks.tf).
+
 Talking about infrastructure we could classify the different nodes into 3 types and add one s3-type service and a database engine.
 
 ### Web nodes
