@@ -50,3 +50,14 @@ This is a PostgreSQL instance. It's used to persist the application data using a
 # Simple generation flow
 
 ![A simple image request](https://raw.githubusercontent.com/wiki/Monadical-SAS/Morpheus/images/happy-flow.png)
+
+A simple generation flow would work like this:
+
+1. The client sends a generation action from the frontend.
+2. The frontend asks the backend for a generation task.
+3. The backend sends the prompt to the Ray.io cluster.
+4. Ray cluster generates an image and saves it in the result S3 bucket.
+5. Ray cluster updates the task status in the PostgreSQL database.
+6. Ray cluster response to the backend request.
+7. The backend says to the frontend the task is being executed.
+8. The frontend polls the backend to detect when the image has been generated.
