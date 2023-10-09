@@ -20,7 +20,7 @@ The web nodes are responsible for running the Morpheus architecture's web compon
 
 Ray.io head node is the main part of a Ray cluster. It is responsible for orchestrating the different tasks you need to process using a scalable infrastructure. For that reason, it needs at least 2 nodes to be deployed.
 
-To deploy a new Head node for any change in the version of the script, the [RayService](https://docs.ray.io/en/master/cluster/kubernetes/getting-started/rayservice-quick-start.html) kubernetes resource:
+To deploy a new Head node for any change in the version of the script, the [RayService](https://docs.ray.io/en/master/cluster/kubernetes/getting-started/rayservice-quick-start.html) Kubernetes resource:
 
 * Check first if the current head node is available.
 * It creates another instance of the Head node in another node
@@ -28,6 +28,10 @@ To deploy a new Head node for any change in the version of the script, the [RayS
 * It kills the old head node.
 
 As you can see the high availability for this component is important and that is the main reason to have at least 2 nodes.
+
+### Ray.io worker nodes
+
+Ray.io nodes are the part of the infrastructure where the images are generated, which means these nodes have a GPU. In this case, although the worker nodes are important they don't need to have high availability, this is because Ray's head is able to keep the requests in a queue while there is a worker node available.
 
 ## Simple generation flow
 
