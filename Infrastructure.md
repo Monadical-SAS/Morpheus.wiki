@@ -1,4 +1,4 @@
-## Deployment diagram
+# Deployment diagram
 
 ![Infrastructure](https://raw.githubusercontent.com/wiki/Monadical-SAS/Morpheus/images/infra-diagram.png)
 
@@ -32,7 +32,15 @@ As you can see the high availability for this component is important and that is
 ### Ray.io worker nodes
 
 Ray.io nodes are the part of the infrastructure where the images are generated, which means these nodes have a GPU. In this case, although the worker nodes are important they don't need to have high availability, this is because Ray's head is able to keep the requests in a queue while there is a worker node available.
+These nodes have available the models in an operating system directory to be shared with the Ray.io worker instances. Later based on the Morpheus feature (ImageToImage, Pix2Pix, etc), the model is loaded from that location.
 
-## Simple generation flow
+### S3 buckets
+
+S3 buckets are basically containers for the models and results of the generation process. There are 2 buckets:
+
+* Result bucket: Tt's used to save the generated image.
+* Model bucket: It's used to deploy the different models in the infra. Later the worker nodes are able to synchronize those files to be used from the Ray.io worker nodes.
+
+# Simple generation flow
 
 ![A simple image request](https://raw.githubusercontent.com/wiki/Monadical-SAS/Morpheus/images/happy-flow.png)
