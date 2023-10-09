@@ -16,6 +16,19 @@ The web nodes are responsible for running the Morpheus architecture's web compon
 
 * Collaborative: This component uses [Excalidraw](https://github.com/excalidraw/excalidraw) to collaborate and create images using an online whiteboard.
 
+### Ray.io head nodes
+
+Ray.io head node is the main part of a Ray cluster. It is responsible for orchestrating the different tasks you need to process using a scalable infrastructure. For that reason, it needs at least 2 nodes to be deployed.
+
+To deploy a new Head node for any change in the version of the script, the [RayService](https://docs.ray.io/en/master/cluster/kubernetes/getting-started/rayservice-quick-start.html) kubernetes resource:
+
+* Check first if the current head node is available.
+* It creates another instance of the Head node in another node
+* It waits for the new head node to be healthy.
+* It kills the old head node.
+
+As you can see the high availability for this component is important and that is the main reason to have at least 2 nodes.
+
 ## Simple generation flow
 
 ![A simple image request](https://raw.githubusercontent.com/wiki/Monadical-SAS/Morpheus/images/happy-flow.png)
