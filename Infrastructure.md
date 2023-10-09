@@ -41,6 +41,10 @@ S3 buckets are basically containers for the models and results of the generation
 * Result bucket: Tt's used to save the generated image.
 * Model bucket: It's used to deploy the different models in the infra. Later the worker nodes are able to synchronize those files to be used from the Ray.io worker nodes.
 
+### RDS instance
+
+This is a PostgreSQL instance. It's used to persist the application data using a relational database.
+
 # Simple generation flow
 
 ![A simple image request](https://raw.githubusercontent.com/wiki/Monadical-SAS/Morpheus/images/happy-flow.png)
