@@ -7,7 +7,7 @@ _WebUI to handle the model management for the Morpheus Project_
 
 Morpheus-Admin is a WebUI that allows you to manage all related models used in Morpheus. It allows you to register, edit, disable, and remove a Generative AI model. This can also be done using morpheus CLI but morpheus-admin offers a more user-friendly interface. Unlike CLI, morpheus-admin uses a Firebase authentication interface so that only admin users can administer the models.
 
-## Architecture
+## Overview
 
 *morpheus-admin* is a client running as a microservice, connected to other existing microservices in morpheus: 
 
@@ -21,17 +21,43 @@ If you are running in the production environment, the model is downloaded in the
 
 ## How to run it
 
+In morpheus-admin, create a `.env.local` file with the following environment variables:
+
+```
+# API CONFIG
+NEXT_PUBLIC_API_URL=http://localhost:8001
+
+```
+
+The morpheus-admin web UI is a service in docker-compose, so it is built and run together with morpheus:
+
+```bash
+docker compose build
+docker compose up
+```
+
 ## How to use it
-
-
 
 ### Login as admin user
 
+When morpheus runs for the first time, an admin user is created with default credentials which can be set in the `secrets.env` file of morpheus-server or morpheus-data
+
+```
+# ----------------------------------------------- #
+# Admin defaults
+# ----------------------------------------------- #
+ADMIN_EMAIL="admin@morpheus.com"
+ADMIN_PASSWORD="morpheusAdmin"
+```
+
+With these credentials, you can log in to morpheus-admin:
+
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/8351b0e3-6864-4505-903a-149f177d601b)
 
 
 ### Model information
 
-Before registering a model, it is important to note what information needs to be registered. In general we can use the information found in the README of the model on the HuggingFace page, but you can customise it.
+Before registering a model, it is important to note what information needs to be registered. In general, we can use the information found in the README of the model on the HuggingFace page, but you can customize it.
 As with the CLI, to register a model, the following information must be passed in: 
 
  - **Name**. This is the name of the model that appears in the morpheus interface
@@ -39,9 +65,9 @@ As with the CLI, to register a model, the following information must be passed i
  - **Source**. is the name under which the model is registered with HuggingFace. It is important to specify it well since this parameter is the one used to download the model from its respective repository.
  - **Kind**. It is used to specify the nature of the model. Its values can be *diffusion, controlnet, prompt*. This is because morpheus handles generative models, controlnet models and uses a magicprompt model.
  - **is_active**. To specify whether the model can be used or not
- - **url_docs**. Url with the documentation or information of the model. Usually it is the url of huggingface
+ - **url_docs**. Url with the documentation or information of the model. Usually, it is the URL of huggingface
  - **categories**. This is related to the functionalities of a model. They can be *text2img, img2img, pix2pix, inpainting, upscaling, processing, controlnet*.
- - **extra_params**. This field is used to add additional information about a model. It is used in particular for controlnet models, in order to specify their functionality.
+ - **extra_params**. This field is used to add additional information about a model. It is used in particular for controlnet models to specify their functionality.
 
 For example:
 
@@ -87,13 +113,40 @@ extra_params:
 
 By default, when morpheus runs for the first time, it registers the metadata of some default models in a database. Therefore, you will see a table populated with some models. 
 
-**screenshot here**
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/ca117d7e-8d4f-4870-aafd-34be0c0d0d43)
 
 
-If the model files are not downloaded, morpheus will automatically download them when they are used.
+If the model files are not downloaded, morpheus will automatically download them when used.
 
-![](https://docs.monadical.com/uploads/1eaa6235-0791-46e6-a135-eba37568446c.png)
+To create a new model you need to click on the "Add Model" button and a form will appear:
+
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/953bcdcf-89d7-4c01-9372-1e7532edf70b)
+
+Every field in the form is the same as it was shown in the previous section. For selecting a category or a kind, you need to click over those fields and you will see a dropdown with those options:
+
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/eea96bcd-ab6a-45e9-a15b-3f47759e6d7c)
+
+The `extra_params` field, is a tuple of key-value where you can add additional information to the model. You can add or remove parameters as you wish or require. Also, if you want to use the model you are registering, you need to activate the model. By default, it comes as deactivated:
+
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/4a57c1f4-580a-49e4-b320-da712dd6f74f)
+
+Keep in mind that, when you click on the *submit* button, the model registration will take some time as it will start downloading the model files in case they are not already downloaded. Additionally, if you are running in production (k8s cluster + S3 bucket), the model will be uploaded to the bucket and then the downloaded files in the container/pod will be deleted.
 
 ### Update a model
 
+To update a model, simply click on "Edit" and this will open the form with the fields filled in:
+
+For a diffusion model
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/e9bf9c6a-e784-4b5f-8ed7-9efd2247409a)
+
+For a controlnet model
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/6896d464-9bf2-4b4a-a82c-ee6c9e050587)
+
+In case you want to disable the model, if you are running morpheus in production, it will update the information in the database but also remove the model from S3, to optimize storage. That is, by deactivating the model, you will only keep its metadata in the database. Therefore, if you activate it again, the model will be downloaded again and the files will be uploaded to the S3 bucket. If you are running morpheus with docket compose, this operation will also update the information in the database
+
+
 ### Delete a model
+
+To delete a model, just click on "remove" and this will delete all information of the model on disk, S3, and database.
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/2f76dcf4-6dd3-4561-95ac-44aff3d1b940)
+
