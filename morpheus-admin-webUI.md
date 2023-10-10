@@ -15,7 +15,7 @@ Morpheus-Admin is a WebUI that allows you to manage all related models used in M
 
 The *morpheus-admin* service uses the morpheus API to register, update or delete model information in S3 and the database. The S3 bucket is used only in production (in a Kubernetes cluster). When you run morpheus in other environment, models are stored in a local volume in path `/mnt/`
 
-When you want to register a new model, morpheus-server checks if this model was downloaded before. The morpheus-server API downloads the models into a temporary folder specified in secrets.env. This folder is set as `tmp` by default and it can be found inside morpheus-server. 
+When you want to register a new model, *morpheus-server* checks if this model was downloaded before. The morpheus-server API downloads the models into a temporary folder specified in secrets.env. This folder is set as `tmp` by default and it can be found inside morpheus-server. 
 
 If you are running in the production environment, the model is downloaded in the internal storage of the container/pod of morpheus-server in the same folder `tmp`. Once the model is downloaded, it is uploaded to the S3 bucket and then the model information is registered in the database. However, to clean up the pod's internal storage, the downloaded model files are deleted from the pod's disk. In other cases, the model is just downloaded and stored inside a docker volume.
 
