@@ -1,7 +1,7 @@
 # Morpheus details
 
 
-![CleanShot 2023-10-13 at 16 51 00](https://github.com/Monadical-SAS/Morpheus/assets/1589267/6b824840-e31b-4b9f-9236-3c9f3f8062b1)
+![CleanShot 2023-10-13 at 17 37 12](https://github.com/Monadical-SAS/Morpheus/assets/1589267/c3eeb8a8-78b5-4b1a-8854-967617ded648)
 
 
 
