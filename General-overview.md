@@ -40,6 +40,8 @@ Morpheus also offers a set of terraform templates for deploying and managing inf
 
 ## Morpheus CI/CD
 
+Additionally, we have defined Morpheus as a monorepo as it is composed of several interrelated services. Because of this we have created our own scripts and actions that function as a build system for the monorepo.
+
 ## Morpheus flow
 
 ![CleanShot 2023-10-12 at 12 25 18](https://github.com/Monadical-SAS/Morpheus/assets/1589267/5e7b176b-cf57-4e46-9bd9-e66818a6c786)
