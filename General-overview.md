@@ -4,12 +4,12 @@
 
 Morpheus is made up of a set of microservices:
 
-* morpheus-client. It's a Frontend client created with NextJS
-* morpheus-server. It's the API created with fastAPI
-* morpheus-collaborative. It's a collaboration server for Excalidraw app
-* morpheus-worker. It's the ray.io integration to process and generate images with AI
-* moprheus-data. It's a library to handle all related data in morpheus such as S3/ bucket integrations, and database repositories. This is very useful because this library could be used crosswise for all other morpheus services. 
-* morpheus-admin. It's to manage all models used in Morpheus. It allows you to create, update, remove and, activate/deactivate AI models for generating images, prompts, manipulate, and process images for ControlNet.
+* **morpheus-client**. It's a Frontend client created with NextJS
+* **morpheus-server**. It's the API created with fastAPI
+* **morpheus-collaborative**. It's a collaboration server for Excalidraw app
+* **morpheus-worker**. It's the ray.io integration to process and generate images with AI
+* **morpheus-data**. It's a library to handle all related data in morpheus such as S3/ bucket integrations, and database repositories. This is very useful because this library could be used crosswise for all other morpheus services. 
+* **morpheus-admin**. It's to manage all models used in Morpheus. It allows you to create, update, remove and, activate/deactivate AI models for generating images, prompts, manipulate, and process images for ControlNet.
 
 
 
