@@ -17,8 +17,8 @@ Morpheus is made up of a set of microservices:
 
 Morpheus can currently be run in two ways:
 
-1. **On a server. You can run morpheus on your local computer or on a remote server with an available GPU. This makes use of *docker compose*, which launches the various morpheus services. This is useful for test environments.
-2. **On a cluster in the cloud. You can run morpheus on a Kubernetes cluster using Helm. Currently using AWS but can be adapted to any other provider. This form is useful for production environments where you need high availability, and scalability, and to support high demand.
+1. **On a server**. You can run morpheus on your local computer or on a remote server with an available GPU. This makes use of *docker compose*, which launches the various morpheus services. This is useful for test environments.
+2. **On a cluster in the cloud**. You can run morpheus on a Kubernetes cluster using Helm. Currently using AWS but can be adapted to any other provider. This form is useful for production environments where you need high availability, and scalability, and to support high demand.
 
 Therefore, Morpheus offers you the possibility to run it on your own computer or server, as well as using a cluster if you want to scale it up.
 
@@ -26,6 +26,7 @@ Therefore, Morpheus offers you the possibility to run it on your own computer or
 It should be noted that due to the nature of each environment, there are certain processes that run differently:
 
 * In a cluster, models are stored in an S3 that is synchronized with the cluster storage. On a server, models are stored on a docker volume.
+* To update the service images, you can do it with docker compose build or docker build. However, for cluster deployment, you need those images to be stored in a repository. In our case, we use dockerhub as the image repository. If you are running morpheus on a server, you can also use the remote repository, but usually, the images are stored in the docker's local repository.
 * To deploy changes on the server, it is not always required to create a new image as the services use a bind mount in docker compose. In the case of a cluster, it is required to create new images to run the new containers with the changes.
 
 It should be noted that, regardless of whether Morpheus is running on a server or a cluster, both will need an S3 bucket to store the image results. This is set by default, but you can easily integrate another way of storing the results.
