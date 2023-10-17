@@ -49,6 +49,10 @@ Morpheus also offers a set of terraform templates for deploying and managing inf
 
 Additionally, we have defined Morpheus as a monorepo as it is composed of several interrelated services. Because of this, we have created our own scripts and actions that function as a build system for the monorepo.
 
+When a developer creates a Pull Request and pushes changes over that branch, the monorepo build system checks the files changed in the last commit to trigger the respective Github Action according to the morpheus service changed, and therefore it checks only that service. For example, if a PR only contains changes made to morpheus-client, GitHub will only run the actions related to the client. Additionally, in a PR, only the CI pipelines will executed.
+
+When a PR is merged to the main branch, the monorepo build system will trigger only the respective actions related to the service changes and therefore execute the CI and CD pipelines. In the CD pipeline, the actions build and push the new images to the container registry service (Dockerhub in our case) and using helm commands, deploy new changes in the cluster or production environment.
+
 ## Morpheus flow
 
 ![CleanShot 2023-10-12 at 12 25 18](https://github.com/Monadical-SAS/Morpheus/assets/1589267/5e7b176b-cf57-4e46-9bd9-e66818a6c786)
