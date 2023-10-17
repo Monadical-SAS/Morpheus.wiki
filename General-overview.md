@@ -1,8 +1,10 @@
-# Morpheus details
+# Morpheus general overview
 
 ![CleanShot 2023-10-17 at 12 13 37](https://github.com/Monadical-SAS/Morpheus/assets/1589267/fed5271a-dc7c-4646-b179-0e360159c240)
 
+Morpheus is made up of a set of services that communicate with each other in order to generate images using AI. It was designed to be used locally on a server and deployed in a cloud cluster to scale the service. In addition, it contains the necessary IaC tools to create the infrastructure required for scaling. Also, whether at the local server or cluster level, Morpheus uses ray.io to handle scaling, high demand, and resource optimization in image generation. 
 
+We will look at each of these features in more detail below.
 
 
 
@@ -51,7 +53,7 @@ Additionally, we have defined Morpheus as a monorepo as it is composed of severa
 
 When a developer creates a Pull Request and pushes changes over that branch, the monorepo build system checks the files changed in the last commit to trigger the respective Github Action according to the morpheus service changed, and therefore it checks only that service. For example, if a PR only contains changes made to morpheus-client, GitHub will only run the actions related to the client. Additionally, in a PR, only the CI pipelines will executed.
 
-When a PR is merged to the main branch, the monorepo build system will trigger only the respective actions related to the service changes and therefore execute the CI and CD pipelines. In the CD pipeline, the actions build and push the new images to the container registry service (Dockerhub in our case) and using helm commands, deploy new changes in the cluster or production environment.
+When a PR is merged to the main branch, the monorepo build system will trigger only the respective actions related to the service changes and execute the CI and CD pipelines. In the CD pipeline, the actions build and push the new images to the container registry service (Dockerhub in our case) and using helm commands, deploy new changes in the cluster or production environment.
 
 ## Morpheus flow
 
