@@ -1,11 +1,15 @@
 # Morpheus details
 
+![CleanShot 2023-10-17 at 12 13 37](https://github.com/Monadical-SAS/Morpheus/assets/1589267/fed5271a-dc7c-4646-b179-0e360159c240)
 
-![CleanShot 2023-10-13 at 17 37 12](https://github.com/Monadical-SAS/Morpheus/assets/1589267/c3eeb8a8-78b5-4b1a-8854-967617ded648)
+
+
 
 
 
 ## Morpheus ecosystem/microservices
+
+![CleanShot 2023-10-13 at 17 37 12](https://github.com/Monadical-SAS/Morpheus/assets/1589267/c3eeb8a8-78b5-4b1a-8854-967617ded648)
 
 Morpheus is made up of a set of microservices:
 
@@ -40,7 +44,10 @@ Morpheus also offers a set of terraform templates for deploying and managing inf
 
 ## Morpheus CI/CD
 
-Additionally, we have defined Morpheus as a monorepo as it is composed of several interrelated services. Because of this we have created our own scripts and actions that function as a build system for the monorepo.
+![CleanShot 2023-10-17 at 12 14 08](https://github.com/Monadical-SAS/Morpheus/assets/1589267/4ea2d6c2-2775-46b7-b915-5eca5fd5e974)
+
+
+Additionally, we have defined Morpheus as a monorepo as it is composed of several interrelated services. Because of this, we have created our own scripts and actions that function as a build system for the monorepo.
 
 ## Morpheus flow
 
