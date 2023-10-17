@@ -7,22 +7,20 @@ Morpheus is made up of a set of services that communicate with each other in ord
 We will look at each of these features in more detail below.
 
 
-
-
 ## Morpheus ecosystem/microservices
 
 ![CleanShot 2023-10-13 at 17 37 12](https://github.com/Monadical-SAS/Morpheus/assets/1589267/c3eeb8a8-78b5-4b1a-8854-967617ded648)
 
 Morpheus is made up of a set of microservices:
 
-* **morpheus-client**. It's a Frontend client created with NextJS
+* **morpheus-client**. It's a FrontEnd client created with NextJS. It is the interface with which the user can interact and use all the features of morpheus.
 * **morpheus-server**. It's the API created with fastAPI
-* **morpheus-collaborative**. It's a collaboration server for Excalidraw app
-* **morpheus-worker**. It's the ray.io integration to process and generate images with AI
+* **morpheus-collaborative**. It's a websocket server of the Excalidraw app
+* **morpheus-worker**. It's the ray.io integration to process and generate images with AI. Internally this service consists of a ray server that redirects the tasks to the respective ray actors.
 * **morpheus-data**. It's a library to handle all related data in morpheus such as S3/ bucket integrations, and database repositories. This is very useful because this library could be used crosswise for all other morpheus services. 
 * **morpheus-admin**. It's to manage all models used in Morpheus. It allows you to create, update, remove and, activate/deactivate AI models for generating images, prompts, manipulate, and process images for ControlNet.
 
-
+There is also an additional component that does not appear in the diagram, which we could call `morpheus-admin-cli`. This is because it can be considered as a service of morpheus-admin itself. This CLI allows the same operations as `morpheus-admin` but from a console. Like admin, the CLI requires `morpheus-server` to be running as it uses the API for database interactions.
 
 ## Morpheus environments and infra
 
@@ -56,6 +54,8 @@ When a developer creates a Pull Request and pushes changes over that branch, the
 When a PR is merged to the main branch, the monorepo build system will trigger only the respective actions related to the service changes and execute the CI and CD pipelines. In the CD pipeline, the actions build and push the new images to the container registry service (Dockerhub in our case) and using helm commands, deploy new changes in the cluster or production environment.
 
 ## Morpheus flow
+
+The following diagram illustrates the process for generating an image using AI models.
 
 ![CleanShot 2023-10-12 at 12 25 18](https://github.com/Monadical-SAS/Morpheus/assets/1589267/5e7b176b-cf57-4e46-9bd9-e66818a6c786)
 
