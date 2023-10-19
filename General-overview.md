@@ -1,15 +1,17 @@
 # Morpheus general overview
 
-![CleanShot 2023-10-17 at 12 13 37](https://github.com/Monadical-SAS/Morpheus/assets/1589267/fed5271a-dc7c-4646-b179-0e360159c240)
+Morpheus is made up of a set of services that communicate with each other in order to generate images using AI. It was designed to be used locally on a server and deployed in a cloud cluster to scale the service. In addition, it contains the necessary IaC tools to create the infrastructure required for scaling. Also, whether at the local server or cluster level, Morpheus uses [ray.io](https://www.ray.io/) to handle scaling, high demand, and resource optimization in image generation. 
 
-Morpheus is made up of a set of services that communicate with each other in order to generate images using AI. It was designed to be used locally on a server and deployed in a cloud cluster to scale the service. In addition, it contains the necessary IaC tools to create the infrastructure required for scaling. Also, whether at the local server or cluster level, Morpheus uses ray.io to handle scaling, high demand, and resource optimization in image generation. 
+![CleanShot 2023-10-19 at 18 31 43](https://github.com/Monadical-SAS/Morpheus/assets/1589267/4ae52290-a77f-4c8f-b4bd-53526ee840a9)
+
+
 
 We will look at each of these features in more detail below.
 
 
 ## Morpheus ecosystem/microservices
 
-![CleanShot 2023-10-13 at 17 37 12](https://github.com/Monadical-SAS/Morpheus/assets/1589267/c3eeb8a8-78b5-4b1a-8854-967617ded648)
+![CleanShot 2023-10-19 at 18 35 41](https://github.com/Monadical-SAS/Morpheus/assets/1589267/f5cb24be-1d5e-474f-b672-ecdd1015cc91)
 
 Morpheus is made up of a set of microservices:
 
@@ -20,7 +22,7 @@ Morpheus is made up of a set of microservices:
 * **morpheus-data**. It's a library to handle all related data in morpheus such as S3/ bucket integrations, and database repositories. This is very useful because this library could be used crosswise for all other morpheus services. 
 * **morpheus-admin**. It's to manage all models used in Morpheus. It allows you to create, update, remove and, activate/deactivate AI models for generating images, prompts, manipulate, and process images for ControlNet.
 
-There is also an additional component that does not appear in the diagram, which we could call `morpheus-admin-cli`. This is because it can be considered as a service of morpheus-admin itself. This CLI allows the same operations as `morpheus-admin` but from a console. Like admin, the CLI requires `morpheus-server` to be running as it uses the API for database interactions.
+There is also an additional component that does not appear in the diagram, which we could call `morpheus-admin-cli`. This is because it can be considered morpheus-admin console version. This CLI allows the same operations as `morpheus-admin` but from a console. Like admin, the CLI requires `morpheus-server` to be running as it uses the API for database interactions. Although the CLI is a separate service in docker-compose(called model-script), the code for this service is contained within `morpheus-server/scripts/models`.
 
 ## Morpheus environments and infra
 
@@ -44,7 +46,7 @@ Morpheus also offers a set of terraform templates for deploying and managing inf
 
 ## Morpheus CI/CD
 
-![CleanShot 2023-10-17 at 12 14 08](https://github.com/Monadical-SAS/Morpheus/assets/1589267/4ea2d6c2-2775-46b7-b915-5eca5fd5e974)
+![CleanShot 2023-10-19 at 18 34 08](https://github.com/Monadical-SAS/Morpheus/assets/1589267/98bba8e6-5ef3-4c8f-9390-2c6a3cb1acec)
 
 
 Additionally, we have defined Morpheus as a monorepo as it is composed of several interrelated services. Because of this, we have created our own scripts and actions that function as a build system for the monorepo.
@@ -55,8 +57,14 @@ When a PR is merged to the main branch, the monorepo build system will trigger o
 
 ## Morpheus flow
 
-The following diagram illustrates the process for generating an image using AI models.
+The following diagram illustrates the process of generating an image in Morpheus using AI models.
 
-![CleanShot 2023-10-12 at 12 25 18](https://github.com/Monadical-SAS/Morpheus/assets/1589267/5e7b176b-cf57-4e46-9bd9-e66818a6c786)
+![CleanShot 2023-10-19 at 18 17 06](https://github.com/Monadical-SAS/Morpheus/assets/1589267/591971ca-6a0a-485d-adc4-7008c0c26119)
 
+Basically, from the frontend/client the user selects an AI model, writes the prompt, and sets additional parameters. Then the user sends the request to the `morpheus-server` to generate the image and is notified that his request is being processed. After a few seconds, he receives the AI-generated image. Keep in mind that image generation using AI is an exhaustive task that requires GPU usage, so it takes time for the machine to generate a result.  Depending on the type or family of GPUs used, the generation may take more or less time.
 
+Internally `morpheus-server` receives the request, and does some validation and preprocessing to send the task to `morpheus-worker`. This responds with a `task_id` with which the client will be monitoring the status of the task until it gets the result.
+
+The `morpheus-worker` component is a service that uses the ray.io framework to process and scale image generation workloads. It consists of a ray server that uses fastAPI to expose ray services and a `ray-worker` that consists of a set of [Ray Actors](https://docs.ray.io/en/latest/ray-core/actors.html#ray-remote-classes) that are responsible for processing the workloads.
+
+In this component, ray serve receives the request from `morpheus-server`, performs preprocessing operations to send the data to the worker, and creates a `task_id`. With that task_id it registers the task in a database and sends the task to the worker, which is processed asynchronously. In the Worker, where the Actor is defined, it is processed and the image is generated. Once the task is ready, the image is uploaded to the S3 bucket, and the status of the task and the URL of the image in the S3 is updated in the database so that the client can obtain the result and display the result.
