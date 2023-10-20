@@ -97,7 +97,11 @@ models:
 ### Some commands
 
 In general you can run this commands:
+
 ```
+# To build cli
+docker compose build model-script
+
 # To show the help
 docker compose run --rm model-script --help
 
