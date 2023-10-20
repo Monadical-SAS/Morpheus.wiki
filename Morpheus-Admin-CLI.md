@@ -1,10 +1,10 @@
 # Manage new model in Morpheus
 
-In order to manage new/existing models you can use the file `cli.py` which built with
+In order to manage new/existing models you can use the file `morpheus-server/app/scripts/models/cli.py` which built with
 the [typer](https://typer.tiangolo.com/)
 library and [rich](https://github.com/Textualize/rich)
 
-This script implement docker and you can run it using the Morpheus' docker compose file
+This script implements docker and you can run it using the Morpheus' docker compose file
 
 ## Dependencies:
 
@@ -24,42 +24,85 @@ docker compose build model-script
 
 ## How to use it
 
-To utilize this script, it is necessary to run the Morpheus project as you will need to register models in the database.
-The script relies on the Morpheus API for this purpose.
+To use this script, it is necessary to run the Morpheus project, specifically morpheus-server and Postgres if you are working locally. This is because the CLI uses `morpheus-server` API to interact with the database. If you are running Morpheus on an external server or in a cluster, you just only need to build and run the script on your local machine.
+   
+The script is designed to work with three environments: `local`, `staging`, `production`. This is in order to be able to specify the URL/IP of morpheus-server API. Of course, you don't necessarily have to use all the environments if you don't need them.
+
+Note that, although the CLI code is inside morpheus-server, it has a separate service in the docker-compose: `model-script`. Therefore, this service requires environment variables defined in `secrets.env`. If you are running morpheus locally there is no problem, but if you are running it on an external server, you need to define the environment variables on your local machine in order to use the script.
+
+### Update server URL
+
+By default, the local environment is `localhost` so if you are running Morpheus on a server/local-machine and run the script on that server/local-machine, you don't need to update the urls. However, if you are running morpheus on a server/cluster and running the script on your laptop, you need to define the URL/IP where the morpheus-server API is located.
+
+For this, go to the `morpheus-server/scripts/models/config.py` file and update the URL in this dictionary:
+
+```python
+api_server_urls = {
+    "local": "http://api:8001",
+    "staging": "http://198.XXX.XXX.XXX:8001",
+    "production": "https://<api-morpheus-server-url-or-ip-and-port>",
+}
+```
 
 ### Create/modify the models-info.yaml file for stable diffusion models
 
-You can register one or more models at same time registering its information inside the yaml file `models-info.yaml`
+You can register one or more models at the same time registering their information inside the yaml file `models-info.yaml`
 
 ```yaml
 models:
-  - name: "stable diffusion v2"
+  - name: "Stable Diffusion XL"
+    description: "SDXL 1.0: A Leap Forward in AI Image Generation"
+    source: "stabilityai/stable-diffusion-xl-base-1.0"
+    kind: "diffusion"
+    is_active: true
+    url_docs: "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+    categories:
+      - name: "text2img"
+      - name: "img2img"
+      - name: "inpainting"
+
+  - name: "Stable Diffusion v2"
     description: "This is a model that can be used to generate and modify images based on text prompts. It is a Latent Diffusion Model that uses a fixed, pretrained text encoder (OpenCLIP-ViT/H)."
     source: "stabilityai/stable-diffusion-2"
+    kind: "diffusion"
     is_active: true
     url_docs: "https://huggingface.co/stabilityai/stable-diffusion-2"
-  - name: "openjourney"
-    description: "Openjourney is an open source Stable Diffusion fine tuned model on Midjourney images, by PromptHero."
-    source: "prompthero/openjourney"
+    categories:
+      - name: "text2img"
+      - name: "img2img"
+
+  - name: "Stable Diffusion v1.5"
+    description: "Stable Diffusion is a latent text-to-image diffusion model capable of generating photo-realistic images given any text input. he Stable-Diffusion-v1-5 checkpoint was initialized with the weights of the Stable-Diffusion-v1-2 checkpoint and subsequently fine-tuned on 595k steps at resolution 512x512 on 'laion-aesthetics v2 5+' and 10% dropping of the text-conditioning to improve classifier-free guidance sampling."
+    source: "runwayml/stable-diffusion-v1-5"
+    kind: "diffusion"
     is_active: true
-    url_docs: "https://huggingface.co/prompthero/openjourney"
+    url_docs: "https://huggingface.co/runwayml/stable-diffusion-v1-5"
+    categories:
+      - name: "text2img"
+      - name: "img2img"
+      - name: "controlnet"
 ```
 
-The script uses the `source` as a path/id to save the model in local and S3 bucket because it is used by HuggingFace to
-identify the model
+The script uses the `source` as a path/ID to save the model locally and in the S3 bucket because HuggingFace uses it to
+identify the model.
 
 ### Create/modify the controlnet-models-info.yaml file for ControlNet models
 
-As above, you can register differents controlnet models if you will use it in file `controlnet-models-info.yaml`
+As above, you can register different controlnet models if you will use it in the file `controlnet-models-info.yaml`
 
 ```yaml
 models:
-   - name: "Canny edges"
-     type: "canny"
-     description: "ControlNet is a neural network structure to control diffusion models by adding extra conditions. This checkpoint corresponds to the ControlNet conditioned on Canny edges."
-     source: "lllyasviel/sd-controlnet-canny"
-     is_active: true
-     url_docs: "https://huggingface.co/lllyasviel/sd-controlnet-canny"
+  - name: "Canny edges"
+    description: "ControlNet is a neural network structure to control diffusion models by adding extra conditions. This checkpoint corresponds to the ControlNet conditioned on Canny edges."
+    source: "lllyasviel/sd-controlnet-canny"
+    kind: "controlnet"
+    is_active: true
+    url_docs: "https://huggingface.co/lllyasviel/sd-controlnet-canny"
+    categories:
+      - name: "controlnet"
+      - name: "processing"
+    extra_params:
+      type: "canny"
 ```
 
 You can register models like these:
@@ -75,14 +118,14 @@ You can register models like these:
 | lllyasviel/sd-controlnet_scribble | Trained with human scribbles A hand-drawn monochrome image with white outlines on a black background.                          |		
 | lllyasviel/sd-controlnet_seg      | Trained with semantic segmentation An ADE20K's segmentation protocol image.                                                    |
 
-If you want to obtain more information about the models, you can check [here](https://huggingface.co/lllyasviel).
+To obtain more information about the models, you can check [here](https://huggingface.co/lllyasviel).
 
 ### Create/modify the magicprompt-models-info.yaml file for magic prompt
 
-you can also register models for magic prompt using this file: `magicprompt-models-info.yaml`. Basically this model
+you can also register models for magic-prompt using this file: `magicprompt-models-info.yaml`. Basically this model
 helps you build a better prompt: https://huggingface.co/Gustavosta/MagicPrompt-Stable-Diffusion
 
-At this moment you can use only one model at time. We are planning to enable the addition and selection of more
+At this moment you can use only one model at a time. We are planning to enable the addition and selection of more
 models for the magic prompt feature.
 
 ```yaml
@@ -90,17 +133,16 @@ models:
   - name: "Gustavosta/MagicPrompt-Stable-Diffusion"
     description: "This is a model from the MagicPrompt series of models, which are GPT-2 models intended to generate prompt texts for imaging AIs, in this case: Stable Diffusion."
     source: "Gustavosta/MagicPrompt-Stable-Diffusion"
+    kind: "prompt"
     is_active: true
     url_docs: "https://huggingface.co/Gustavosta/MagicPrompt-Stable-Diffusion"
 ```
 
 ### Some commands
 
-In general you can run this commands:
+In general, you can run these commands:
 
 ```
-# To build cli
-docker compose build model-script
 
 # To show the help
 docker compose run --rm model-script --help
@@ -108,19 +150,19 @@ docker compose run --rm model-script --help
 # To add/update a new model
 docker compose run --rm model-script upload <server> <target>
 
-# To list content of S3 bucket
+# To list the content of the S3 bucket
 docker compose run --rm model-script s3 list
 
-# To list content of db from a specific api server
+# To list the content of db from a specific API server
 docker compose run --rm model-script db list <server> --target <target>
 
 # To add models to the s3 bucket
 docker compose run --rm model-script s3 register <target>
 
-# To add model to the db of a specific api server
+# To add a model to the db of a specific API server
 docker compose run --rm model-script db register <server> <target>
 
-# To update model in the db of a specific api server
+# To update the model in the db of a specific API server
 docker compose run --rm model-script db update <server> <target>
 
 # To delete a model from s3, db and local
@@ -129,7 +171,7 @@ docker compose run --rm model-script delete <model-source> --api-server <server>
 # To delete a model from s3
 docker compose run --rm model-script s3 delete <model-source>
 
-# To delete a model from db of a specific api server
+# To delete a model from the db of a specific API server
 docker compose run --rm model-script db delete <model-source> <server> --target <target>
 ```
 
@@ -186,7 +228,7 @@ Let's see them in more detail:
   ```
 
 
-* To list content of S3 bucket
+* To list the content of the S3 bucket
    ```bash
    docker compose run --rm model-script s3 list
    docker compose run --rm model-script s3 list <folder>
@@ -202,7 +244,7 @@ Let's see them in more detail:
   ╰─────────────────────────────────────────────────────────────────────────────────────╯
   ```
 
-  Here, folder is the `source` in `models-info.yaml` for example.
+  Here, the folder is the `source` in `models-info.yaml` for example.
 
   **Example**:
   ```bash
@@ -231,7 +273,7 @@ Let's see them in more detail:
   ```
 
 
-* To list content of db from a specific api server
+* To list content of db from a specific API server
     ```bash
     docker compose run --rm model-script db list <server> --target <target>
   
@@ -272,7 +314,7 @@ Let's see them in more detail:
    ```
 
 
-* To add model to the db of a specific api server
+* To add a model to the db of a specific API server
    ```bash
    docker compose run --rm model-script db register <server> <target>
   
@@ -333,7 +375,7 @@ Let's see them in more detail:
    ```
 
 
-* To delete a model from s3
+* To delete a model from the S3 bucket
    ```bash
    docker compose run --rm model-script s3 delete <model-source>
   
@@ -352,7 +394,7 @@ Let's see them in more detail:
   ```
 
 
-* To delete a model from db of a specific api server
+* To delete a model from the db of a specific API server
    ```bash
    docker compose run --rm model-script db delete <model-source> <server> --target <target>
    
