@@ -96,6 +96,41 @@ models:
 
 ### Some commands
 
+In general you can run this commands:
+```
+# To show the help
+docker compose run --rm model-script --help
+
+# To add/update a new model
+docker compose run --rm model-script upload <server> <target>
+
+# To list content of S3 bucket
+docker compose run --rm model-script s3 list
+
+# To list content of db from a specific api server
+docker compose run --rm model-script db list <server> --target <target>
+
+# To add models to the s3 bucket
+docker compose run --rm model-script s3 register <target>
+
+# To add model to the db of a specific api server
+docker compose run --rm model-script db register <server> <target>
+
+# To update model in the db of a specific api server
+docker compose run --rm model-script db update <server> <target>
+
+# To delete a model from s3, db and local
+docker compose run --rm model-script delete <model-source> --api-server <server> --target <target>
+
+# To delete a model from s3
+docker compose run --rm model-script s3 delete <model-source>
+
+# To delete a model from db of a specific api server
+docker compose run --rm model-script db delete <model-source> <server> --target <target>
+```
+
+Let's see them in more detail:
+
 * To show the help
    ```bash
    docker compose run --rm model-script --help
