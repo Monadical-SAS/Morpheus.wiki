@@ -80,6 +80,8 @@ AWS_SECRET_ACCESS_KEY=
 
 # S3 BUCKETS ID
 #------------------------
+# Bucket type depending on the cloud provider
+BUCKET_TYPE="S3"
 # Bucket name where images are stored
 IMAGES_BUCKET=
 # Bucket name where models are stored
