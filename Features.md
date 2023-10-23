@@ -1,3 +1,23 @@
+Morpheus allows you to use its interface to generate and customize your art creations using AI models for image generation. It will allow you not only to think and write what you imagine but also to generate images from your sketches and edit them. If you not only want to use your vision and imagination but also want to be able to share it with someone else, Morpheus offers a collaborative tool for drawing sketches.  
+
+Being Morpheus an open-source project, we try to use as many open-source tools as possible. That's why we make use of the HuggingFace libraries and its repository of models, built by the community. We have also integrated Excalidraw into Morpheus to provide you with a collaborative environment.
+
+Let's look at each of these features in more detail below.
+
+## AI models by default
+Morpheus uses the HuggingFace libraries and models and by default has integrated the use of the following image generation models:
+
+ - Stable Diffusion XL. With this model, you can create/transform images using text to image(text2img), image to image (img2img), and inpainting. By default the [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) model is used.
+ - Stable Diffusion V2. With this model, you can create/transform images using text2img, and img2img. By default, the [stabilityai/stable-diffusion-2](https://huggingface.co/stabilityai/stable-diffusion-2) model is used.
+ - Stable Difussion V1.5. With this model, you can create/transform images using text2img, and img2img. By default the [runwayml/stable-diffusion-v1-5](https://huggingface.co/runwayml/stable-diffusion-v1-5) model is used.
+ - Openjourney model is used by default. With this template, you can create/transform images using text2img, and img2img. By default, the [prompthero/openjourney](https://huggingface.co/prompthero/openjourney) model is used.
+ - Pix2Pix. This model allows you to transform one image into another. By default, the [timbrooks/instruct-pix2pix](timbrooks/instruct-pix2pix) model is used.
+ - Stable Diffusion Inpainting. By default, the [runwayml/stable-diffusion-inpainting](https://huggingface.co/runwayml/stable-diffusion-inpainting) model is used 
+- Stable Diffusion Upscaling-4x. This model allows a 4x upscaling to a base image. By default, the [stabilityai/stable-diffusion-x4-upscale](https://huggingface.co/stabilityai/stable-diffusion-x4-upscaler) model is used.
+
+However, you can add more models using the Morpheus Admin system.
+
+
 
 ## Authentication system
 A full authentication system based on auth2, allows a user to authenticate with email and password, and log in with Google, It is easy to extend to allow other mechanisms such as Facebook, Twitter, Apple, etc. It also allows password recovery. 
@@ -7,6 +27,14 @@ A full authentication system based on auth2, allows a user to authenticate with 
 <img src="https://github.com/Monadical-SAS/Morpheus/assets/1589267/e07f8ff3-7672-4f9a-bf19-ccc37a6e4fc3" width="50%" />
 <img src="https://github.com/Monadical-SAS/Morpheus/assets/1589267/09058238-5c50-459e-a33e-0637e44dcfd9" width="50%" />
 </center>
+
+## Admin system
+It is WebUI that allows you to manage all related models used in Morpheus. It allows you to register, edit, disable, and remove a Generative AI model. It also has an authentication system where only authorized users can log in.
+
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/afc7ac9a-c5a8-4345-acc5-c471761904e9)
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/89260579-ffa7-4495-857d-6296fce8a5e5)
+
+
 
 ## Generation of images based on a prompt
 The user enters as text a description of the image he wants to generate, the user can select between different AI models and play with the different settings available to adjust the output image. 
@@ -19,6 +47,8 @@ The user enters as text a description of the image he wants to generate, the use
 The user loads a base image and describes the changes he wants to apply through a prompt.
 
 ![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/756f73b1-2ac0-4d71-be28-430348955737)
+
+<img width="1435" alt="CleanShot 2023-10-23 at 17 13 54@2x" src="https://github.com/Monadical-SAS/Morpheus/assets/1589267/6f31215e-4951-4c3d-9f5e-f3dc8cb50658">
 
 
 PD: Results will be significantly improved when we integrate the latest SD model for img2img, inpainting, and controlnet. 
