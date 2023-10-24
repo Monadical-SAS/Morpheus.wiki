@@ -1,4 +1,4 @@
-Morpheus allows you to use its interface to generate and customize your art creations using AI models for image generation. It will allow you not only to think and write what you imagine but also to generate images from your sketches and edit them. If you not only want to use your vision and imagination but also want to be able to share it with someone else, Morpheus offers a collaborative tool for drawing sketches.  
+Morpheus allows you to use its interface to generate and customize your art creations using AI models for image generation. It will allow you not only to think and write what you imagine but also to generate images from your sketches and edit them. Morpheus has integrated a collaboration tool that lets you draw and allows you to use your vision and imagination to collaborate in real-time with someone else.  
 
 As an open-source project, Morpheus aims to use open-source tools whenever possible. That's why we make use of the HuggingFace libraries and its repository of models, built by the community. We have also integrated Excalidraw into Morpheus to provide you with a collaborative environment.
 
@@ -48,8 +48,9 @@ You can also control some parameters that allow you to obtain variations of the 
 - the number of steps you want to perform the denoising, 
 - the sampler which is an algorithm that allows you to denoise the image in such a way that it is similar to the written prompt, 
 
-
 and other additional parameters depending on the model used.
+
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/1a167b31-a4bc-4b20-afae-90ccbd5780dd)
 
 Some of the samplers that Morpheus has implemented are:
  - [PNDM](https://huggingface.co/docs/diffusers/v0.21.0/en/api/schedulers/pndm). Pseudo numerical methods for diffusion models.
@@ -68,7 +69,7 @@ Some of the samplers that Morpheus has implemented are:
 
 For more details on samples or schedules, you can consult them [here](https://huggingface.co/docs/diffusers/v0.21.0/en/api/schedulers/overview)
 
-![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/1a167b31-a4bc-4b20-afae-90ccbd5780dd)
+
 
 ## Generation of images based on another image
 The user loads a base image and describes the changes he wants to apply through a prompt.
