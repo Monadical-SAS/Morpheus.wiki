@@ -2,7 +2,7 @@
 
 Morpheus is made up of a set of services that communicate with each other in order to generate images using AI. It was designed to be used locally on a server and deployed in a cloud cluster to scale the service. In addition, it contains the necessary IaC tools to create the infrastructure required for scaling. Also, whether at the local server or cluster level, Morpheus uses [ray.io](https://www.ray.io/) to handle scaling, high demand, and resource optimization in image generation. 
 
-![CleanShot 2023-10-19 at 18 31 43](https://github.com/Monadical-SAS/Morpheus/assets/1589267/4ae52290-a77f-4c8f-b4bd-53526ee840a9)
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/77b22a3a-59c5-4650-a809-15ad22f71c8d)
 
 
 
@@ -11,7 +11,7 @@ We will look at each of these features in more detail below.
 
 ## Morpheus ecosystem/microservices
 
-![CleanShot 2023-10-19 at 18 35 41](https://github.com/Monadical-SAS/Morpheus/assets/1589267/f5cb24be-1d5e-474f-b672-ecdd1015cc91)
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/19b56157-5ec7-45fe-8f5f-9f352bc59b92)
 
 Morpheus is made up of a set of microservices:
 
@@ -46,7 +46,7 @@ Morpheus also offers a set of terraform templates for deploying and managing inf
 
 ## Morpheus CI/CD
 
-![CleanShot 2023-10-19 at 18 34 08](https://github.com/Monadical-SAS/Morpheus/assets/1589267/98bba8e6-5ef3-4c8f-9390-2c6a3cb1acec)
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/92bf888e-475c-4e74-9ad4-eefeae0614bb)
 
 
 Additionally, we have defined Morpheus as a monorepo as it is composed of several interrelated services. Because of this, we have created our own scripts and actions that function as a build system for the monorepo.
@@ -61,7 +61,7 @@ If you want to see more in detail how our build system for monorepo works, you c
 
 The following diagram illustrates the process of generating an image in Morpheus using AI models.
 
-![CleanShot 2023-10-19 at 18 17 06](https://github.com/Monadical-SAS/Morpheus/assets/1589267/591971ca-6a0a-485d-adc4-7008c0c26119)
+![image](https://github.com/Monadical-SAS/Morpheus/assets/1589267/a3f82fc4-7500-46eb-8053-6b15ac00575e)
 
 Basically, from the frontend/client the user selects an AI model, writes the prompt, and sets additional parameters. Then the user sends the request to the `morpheus-server` to generate the image and is notified that his request is being processed. After a few seconds, he receives the AI-generated image. Keep in mind that image generation using AI is an exhaustive task that requires GPU usage, so it takes time for the machine to generate a result.  Depending on the type or family of GPUs used, the generation may take more or less time.
 
