@@ -55,7 +55,7 @@ When a developer creates a Pull Request and pushes changes over that branch, the
 
 When a PR is merged to the main branch, the monorepo build system will trigger only the respective actions related to the service changes and execute the CI and CD pipelines. In the CD pipeline, the actions build and push the new images to the container registry service (Dockerhub in our case) and using helm commands, deploy new changes in the cluster or production environment.
 
-If you want to see more in detail how our build system for monorepo works, you can read this [blog post](https://docs.monadical.com/s/monorepo)
+If you want to see more in detail how our build system for monorepo works, you can read this [blog post](https://monadical.com/posts/from-chaos-to-cohesion.html)
 
 ## Morpheus flow
 
