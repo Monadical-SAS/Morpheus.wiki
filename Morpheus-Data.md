@@ -147,4 +147,5 @@ from morpheus_data.repository.firebase_repository import FirebaseRepository
 from morpheus_data.repository.files.s3_files_repository import S3FilesRepository
 ```
 
-
+## Database diagram
+![morpheus](https://github.com/Monadical-SAS/Morpheus/assets/19536830/9566544e-a07f-4998-ab16-33e3a1085486)
